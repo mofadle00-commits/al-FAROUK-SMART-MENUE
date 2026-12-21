@@ -1,0 +1,44 @@
+﻿const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const app = fs.readFileSync(process.argv[2], 'utf8');
+const els = new Map();
+function element(id) {
+  if (!els.has(id)) els.set(id, { value: '', innerHTML: '', textContent: '', disabled: false, handlers: {}, classList: { add(){}, remove(){} }, addEventListener(type, fn){ this.handlers[type] = fn; }, scrollIntoView(){} });
+  return els.get(id);
+}
+const listeners = {};
+let opened = '';
+const document = { querySelector: element, addEventListener(type, fn){ listeners[type] = fn; } };
+const window = { addEventListener(){}, open(url){ opened = url; } };
+const context = { document, window, navigator: {}, alert(){ throw new Error('Unexpected alert'); }, Intl, Math, URLSearchParams };
+vm.runInNewContext(app, context);
+const click = target => listeners.click({ target: { closest: selector => target[selector] || null } });
+const total = () => element('#total').textContent.replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660));
+element('#w-b1').value = '0.75';
+click({'[data-add]': { dataset: { add: 'b1' } }});
+assert.match(total(), /225/);
+element('#w-s5').value = '0.25';
+click({'[data-add]': { dataset: { add: 's5' } }});
+assert.match(total(), /225/);
+assert.ok(element('#total').textContent.includes('المبدئي'));
+assert.ok(element('#cartItems').innerHTML.includes('يحدد لاحقًا'));
+listeners.change({ target: { closest: () => ({ dataset: { weight: 'b1' }, value: '0.5' }) } });
+assert.match(total(), /150/);
+assert.match(element('#cartItems').innerHTML, /value="0.5" selected/);
+click({'[data-remove]': { dataset: { remove: 's5' } }});
+assert.equal(element('#cartCount').textContent, '1 صنف');
+assert.match(total(), /150/);
+assert.ok(context.weightOptions(3.5, true).includes('value="3.5" selected'));
+element('#customerName').value = 'اختبار';
+element('#customerAddress').value = 'عنوان تجريبي';
+element('#customerPhone').value = '01000000000';
+element('#sendOrder').handlers.click();
+assert.equal(new URL(opened).pathname, '/201227548687');
+const message = new URL(opened).searchParams.get('text');
+assert.ok(message.includes('01000000000'));
+assert.ok(message.replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660)).includes('150'));
+assert.ok(message.includes('لحم ملبس'));
+assert.ok(!message.includes('السعر عند الطلب'));
+console.log('PASS: price × weight, unknown-price subtotal, cart weight editing, removal, WhatsApp payload and destination');
+
