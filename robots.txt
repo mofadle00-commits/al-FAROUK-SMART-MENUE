@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alfaroukbutcher.vercel.app/sitemap.xml
