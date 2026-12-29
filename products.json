@@ -14,259 +14,259 @@
       "name": "لحم ملبس",
       "category": "لحم جاموسي شباب",
       "price": 300,
-      "image": "/assets/products/b1.jpg"
+      "image": "/b1.jpg"
     },
     {
       "id": "b2",
       "name": "لحم مفروم جاهز",
       "category": "لحم جاموسي شباب",
       "price": 350,
-      "image": "/assets/products/b2.jpg"
+      "image": "/b2.jpg"
     },
     {
       "id": "b3",
       "name": "لحم مفروم",
       "category": "لحم جاموسي شباب",
       "price": 370,
-      "image": "/assets/products/b3.jpg"
+      "image": "/b3.jpg"
     },
     {
       "id": "b4",
       "name": "لحم قطع",
       "category": "لحم جاموسي شباب",
       "price": 370,
-      "image": "/assets/products/b4.jpg"
+      "image": "/b4.jpg"
     },
     {
       "id": "b5",
       "name": "عرق لحم بارد",
       "category": "لحم جاموسي شباب",
       "price": 400,
-      "image": "/assets/products/b5.jpg"
+      "image": "/b5.jpg"
     },
     {
       "id": "b6",
       "name": "لحم أحمر صافي",
       "category": "لحم جاموسي شباب",
       "price": 400,
-      "image": "/assets/products/b6.jpg"
+      "image": "/b6.jpg"
     },
     {
       "id": "b7",
       "name": "عرق فلتو",
       "category": "لحم جاموسي شباب",
       "price": 450,
-      "image": "/assets/products/b7.jpg"
+      "image": "/b7.jpg"
     },
     {
       "id": "b8",
       "name": "لحم بفتيك",
       "category": "لحم جاموسي شباب",
       "price": 400,
-      "image": "/assets/products/b8.jpg"
+      "image": "/b8.jpg"
     },
     {
       "id": "b9",
       "name": "لحم شاورما",
       "category": "لحم جاموسي شباب",
       "price": 400,
-      "image": "/assets/products/b9.jpg"
+      "image": "/b9.jpg"
     },
     {
       "id": "s1",
       "name": "لحم ضاني",
       "category": "الضاني",
       "price": 550,
-      "image": "/assets/products/s1.jpg"
+      "image": "/s1.jpg"
     },
     {
       "id": "s2",
       "name": "كبدة ضاني",
       "category": "الضاني",
       "price": 500,
-      "image": "/assets/products/s2.jpg"
+      "image": "/s2.jpg"
     },
     {
       "id": "s3",
       "name": "فخدة ضاني",
       "category": "الضاني",
       "price": 550,
-      "image": "/assets/products/s3.jpg"
+      "image": "/s3.jpg"
     },
     {
       "id": "s4",
       "name": "لية",
       "category": "الضاني",
       "price": 320,
-      "image": "/assets/products/s4.jpg"
+      "image": "/s4.jpg"
     },
     {
       "id": "s6",
       "name": "عكاوي",
       "category": "الضاني",
       "price": 350,
-      "image": "/assets/products/s6.jpg"
+      "image": "/s6.jpg"
     },
     {
       "id": "s7",
       "name": "كوارع",
       "category": "الضاني",
       "price": 400,
-      "image": "/assets/products/s7.jpg"
+      "image": "/s7.jpg"
     },
     {
       "id": "t1",
       "name": "لحم بتلو",
       "category": "لحوم بتلو",
       "price": 350,
-      "image": "/assets/products/t1.jpg"
+      "image": "/t1.jpg"
     },
     {
       "id": "t2",
       "name": "فخد بتلو",
       "category": "لحوم بتلو",
       "price": 400,
-      "image": "/assets/products/t2.jpg"
+      "image": "/t2.jpg"
     },
     {
       "id": "t3",
       "name": "ريش",
       "category": "لحوم بتلو",
       "price": 400,
-      "image": "/assets/products/t3.jpg"
+      "image": "/t3.jpg"
     },
     {
       "id": "m1",
       "name": "كفتة",
       "category": "المصنعات واللحم الفاخر",
       "price": 200,
-      "image": "/assets/products/m1.jpg"
+      "image": "/m1.jpg"
     },
     {
       "id": "m2",
       "name": "كفتة برز",
       "category": "المصنعات واللحم الفاخر",
       "price": 240,
-      "image": "/assets/products/m2.jpg"
+      "image": "/m2.jpg"
     },
     {
       "id": "m3",
       "name": "كفتة مخصوص",
       "category": "المصنعات واللحم الفاخر",
       "price": 300,
-      "image": "/assets/products/m3.jpg"
+      "image": "/m3.jpg"
     },
     {
       "id": "m4",
       "name": "كفتة ضاني",
       "category": "المصنعات واللحم الفاخر",
       "price": 350,
-      "image": "/assets/products/m4.jpg"
+      "image": "/m4.jpg"
     },
     {
       "id": "m5",
       "name": "سجق",
       "category": "المصنعات واللحم الفاخر",
       "price": 220,
-      "image": "/assets/products/m5.jpg"
+      "image": "/m5.jpg"
     },
     {
       "id": "m6",
       "name": "برجر",
       "category": "المصنعات واللحم الفاخر",
       "price": 240,
-      "image": "/assets/products/m6.jpg"
+      "image": "/m6.jpg"
     },
     {
       "id": "m7",
       "name": "برجر جامبو",
       "category": "المصنعات واللحم الفاخر",
       "price": 240,
-      "image": "/assets/products/m7.jpg"
+      "image": "/m7.jpg"
     },
     {
       "id": "m8",
       "name": "حواوشي",
       "category": "المصنعات واللحم الفاخر",
       "price": 200,
-      "image": "/assets/products/m8.jpg"
+      "image": "/m8.jpg"
     },
     {
       "id": "k1",
       "name": "لحم قطع",
       "category": "لحم كندوز صغير",
       "price": 450,
-      "image": "/assets/products/k1.jpg"
+      "image": "/k1.jpg"
     },
     {
       "id": "k2",
       "name": "لحم استيك",
       "category": "لحم كندوز صغير",
       "price": 450,
-      "image": "/assets/products/k2.jpg"
+      "image": "/k2.jpg"
     },
     {
       "id": "k3",
       "name": "لحم بفتيك",
       "category": "لحم كندوز صغير",
       "price": 450,
-      "image": "/assets/products/k3.jpg"
+      "image": "/k3.jpg"
     },
     {
       "id": "k4",
       "name": "مفروم أحمر",
       "category": "لحم كندوز صغير",
       "price": 420,
-      "image": "/assets/products/k4.jpg"
+      "image": "/k4.jpg"
     },
     {
       "id": "k5",
       "name": "مفروم ملبس",
       "category": "لحم كندوز صغير",
       "price": 400,
-      "image": "/assets/products/k5.jpg"
+      "image": "/k5.jpg"
     },
     {
       "id": "k6",
       "name": "عكاوي",
       "category": "لحم كندوز صغير",
       "price": 350,
-      "image": "/assets/products/k6.jpg"
+      "image": "/k6.jpg"
     },
     {
       "id": "k7",
       "name": "كوارع",
       "category": "لحم كندوز صغير",
       "price": 400,
-      "image": "/assets/products/k7.jpg"
+      "image": "/k7.jpg"
     },
     {
       "id": "k8",
       "name": "كبدة وكلاوي وقلب",
       "category": "لحم كندوز صغير",
       "price": 450,
-      "image": "/assets/products/k8.jpg"
+      "image": "/k8.jpg"
     },
     {
       "id": "k9",
       "name": "كبدة صافي",
       "category": "لحم كندوز صغير",
       "price": 500,
-      "image": "/assets/products/k9.jpg"
+      "image": "/k9.jpg"
     },
     {
       "id": "l1",
       "name": "كبد صافي",
       "category": "كبد",
       "price": 440,
-      "image": "/assets/products/l1.jpg"
+      "image": "/l1.jpg"
     },
     {
       "id": "l2",
       "name": "كبد مع قلب مع كلاوي",
       "category": "كبد",
       "price": 400,
-      "image": "/assets/products/l2.jpg"
+      "image": "/l2.jpg"
     }
   ]
 }
