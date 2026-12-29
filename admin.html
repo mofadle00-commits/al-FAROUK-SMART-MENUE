@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ad111b">
+  <meta name="robots" content="noindex,nofollow">
+  <title>إدارة المنيو والأسعار | جزارة الفاروق</title>
+  <link rel="icon" href="/assets/logo.png?v=20">
+  <style>
+    :root {
+      --red: #ad111b;
+      --red-dark: #870c14;
+      --bg: #f6f4f2;
+      --card: #ffffff;
+      --text: #1f1b1a;
+      --muted: #6c625f;
+      --border: #e5dedb;
+      --green: #16794f;
+      --green-bg: #e7f6ee;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(31,27,26,.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--red);
+      color: #fff;
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 14px rgba(173,17,27,.22);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #fff;
+      object-fit: cover;
+    }
+    .brand b { display: block; font-size: 1.05rem; }
+    .brand small { display: block; opacity: .88; font-size: .78rem; }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    main {
+      max-width: 1100px;
+      margin: 18px auto 60px;
+      padding: 0 14px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: .92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: .15s ease;
+    }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+    .btn-primary { background: var(--red); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--red-dark); }
+    .btn-success { background: var(--green); color: #fff; }
+    .btn-success:hover:not(:disabled) { filter: brightness(.92); }
+    .btn-light { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-light:hover:not(:disabled) { background: #f3efed; }
+    .btn-outline-white { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.35); }
+    .btn-outline-white:hover { background: rgba(255,255,255,.22); }
+    .btn-danger { background: #fff0f1; color: #b42318; border-color: #f4c7ca; }
+    .btn-sm { padding: 6px 10px; font-size: .84rem; border-radius: 8px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat small { color: var(--muted); display: block; font-size: .8rem; }
+    .stat strong { font-size: 1.35rem; color: var(--red); }
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr 220px auto;
+      gap: 10px;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .toolbar { grid-template-columns: 1fr; }
+    }
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+      font-size: .95rem;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus {
+      outline: 2px solid rgba(173,17,27,.2);
+      border-color: var(--red);
+    }
+    .token-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    @media (max-width: 680px) {
+      .token-row { grid-template-columns: 1fr; }
+    }
+    .hint { color: var(--muted); font-size: .84rem; margin: 6px 0 0; }
+    .status {
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: .92rem;
+      display: none;
+    }
+    .status.show { display: block; }
+    .status.ok { background: var(--green-bg); color: var(--green); border: 1px solid #b5e3cc; }
+    .status.err { background: #fff0f1; color: #b42318; border: 1px solid #f4c7ca; }
+    .status.info { background: #eef4ff; color: #1d4ed8; border: 1px solid #c7d9ff; }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+    th, td {
+      text-align: right;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 700;
+      background: #faf8f7;
+    }
+    .thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #eee;
+      display: block;
+    }
+    .price-input {
+      width: 110px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .dirty-banner {
+      background: #fff8e6;
+      border: 1px solid #f2d28b;
+      color: #8a5a00;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dirty-banner.show { display: flex; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.2);
+    }
+    .modal h3 { margin: 0 0 14px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: .85rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+    .cat-pill {
+      display: inline-block;
+      background: #f3efed;
+      color: #4f4643;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .8rem;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/logo.png?v=20" alt="جزارة الفاروق">
+        <span>
+          <b>إدارة جزارة الفاروق</b>
+          <small>تعديل الأسعار والمنتجات</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-outline-white btn-sm" href="/" target="_blank" rel="noopener">عرض المنيو ↗</a>
+        <button type="button" class="btn btn-outline-white btn-sm" id="downloadBtn">تحميل JSON</button>
+        <button type="button" class="btn btn-success btn-sm" id="publishBtn">حفظ ونشر على الموقع</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="statusBox" class="status" role="status"></div>
+
+    <div id="dirtyBanner" class="dirty-banner">
+      <span>لديك تعديلات غير منشورة — اضغط <b>حفظ ونشر على الموقع</b> لتطبيقها.</span>
+      <button type="button" class="btn btn-success btn-sm" id="publishBannerBtn">حفظ ونشر الآن</button>
+    </div>
+
+    <section class="stats">
+      <div class="stat"><small>إجمالي المنتجات</small><strong id="statTotal">0</strong></div>
+      <div class="stat"><small>عدد الأقسام</small><strong id="statCats">0</strong></div>
+      <div class="stat"><small>المنتجات المعروضة</small><strong id="statVisible">0</strong></div>
+    </section>
+
+    <section class="panel">
+      <b>ربط النشر التلقائي (GitHub Token)</b>
+      <p class="hint">يُحفظ الـ Token في متصفحك فقط ولا يُرفع للموقع. عند الضغط على <b>حفظ ونشر</b> يتحدث ملف <code>products.json</code> تلقائياً ويعيد Vercel نشر المنيو خلال ~20 ثانية.</p>
+      <div class="token-row">
+        <input id="tokenInput" type="password" placeholder="الصق GitHub Personal Access Token هنا (ghp_... أو github_pat_...)" autocomplete="off">
+        <button type="button" class="btn btn-light" id="saveTokenBtn">حفظ المفتاح</button>
+        <button type="button" class="btn btn-danger" id="clearTokenBtn">مسح</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="ابحث باسم المنتج أو الكود...">
+        <select id="categoryFilter"></select>
+        <button type="button" class="btn btn-primary" id="addProductBtn">+ إضافة منتج جديد</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الصورة</th>
+              <th>المنتج</th>
+              <th>القسم</th>
+              <th>السعر (ج.م / كيلو)</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="productsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h3 id="modalTitle">إضافة منتج جديد</h3>
+      <form id="productForm">
+        <input type="hidden" id="editIndex">
+        <div class="field">
+          <label for="fId">كود المنتج (ID)</label>
+          <input id="fId" required placeholder="مثال: b10">
+        </div>
+        <div class="field">
+          <label for="fName">اسم المنتج</label>
+          <input id="fName" required placeholder="مثال: لحم موزة">
+        </div>
+        <div class="field">
+          <label for="fCategory">القسم</label>
+          <select id="fCategory" required></select>
+        </div>
+        <div class="field">
+          <label for="fPrice">السعر للكيلو (اتركه فارغاً لـ "السعر عند الطلب")</label>
+          <input id="fPrice" type="number" step="0.5" min="0" placeholder="مثال: 400">
+        </div>
+        <div class="field">
+          <label for="fImage">رابط أو مسار الصورة</label>
+          <input id="fImage" placeholder="/assets/products/b1.jpg">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-light" id="cancelModalBtn">إلغاء</button>
+          <button type="submit" class="btn btn-primary">حفظ المنتج</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const REPO_OWNER = "mofadle00-commits";
+    const REPO_NAME = "al-FAROUK-SMART-MENUE";
+    const FILE_PATH = "products.json";
+    const TOKEN_KEY = "alfarouk_gh_token";
+
+    let data = { categories: ["الكل"], products: [] };
+    let isDirty = false;
+
+    const $ = s => document.querySelector(s);
+
+    function showStatus(msg, type = "info") {
+      const box = $("#statusBox");
+      box.textContent = msg;
+      box.className = "status show " + type;
+    }
+
+    function setDirty(flag) {
+      isDirty = flag;
+      $("#dirtyBanner").classList.toggle("show", flag);
+    }
+
+    function renderFilters() {
+      const filter = $("#categoryFilter");
+      const current = filter.value || data.categories[0];
+      filter.innerHTML = data.categories.map(c => `<option value="${c}">${c}</option>`).join("");
+      if (data.categories.includes(current)) filter.value = current;
+
+      const fCat = $("#fCategory");
+      const realCats = data.categories.slice(1);
+      fCat.innerHTML = realCats.map(c => `<option value="${c}">${c}</option>`).join("");
+    }
+
+    function renderTable() {
+      const q = $("#searchInput").value.trim().toLowerCase();
+      const cat = $("#categoryFilter").value || data.categories[0];
+      const allCat = data.categories[0];
+
+      const filtered = data.products
+        .map((p, idx) => ({ p, idx }))
+        .filter(({ p }) => (cat === allCat || p.category === cat) &&
+          (p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q)));
+
+      $("#statTotal").textContent = data.products.length;
+      $("#statCats").textContent = Math.max(0, data.categories.length - 1);
+      $("#statVisible").textContent = filtered.length;
+
+      const tbody = $("#productsBody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#6c625f;padding:24px">لا توجد منتجات مطابقة.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(({ p, idx }) => `
+        <tr>
+          <td>${p.image ? `<img class="thumb" src="${p.image}" alt="${p.name}" loading="lazy">` : `<div class="thumb"></div>`}</td>
+          <td><strong>${p.name}</strong><br><small style="color:#6c625f">${p.id}</small></td>
+          <td><span class="cat-pill">${p.category}</span></td>
+          <td>
+            <input class="price-input" type="number" step="0.5" min="0"
+              value="${p.price === null || p.price === undefined ? "" : p.price}"
+              placeholder="عند الطلب"
+              data-price-idx="${idx}" aria-label="سعر ${p.name}">
+          </td>
+          <td>
+            <button type="button" class="btn btn-light btn-sm" data-edit-idx="${idx}">تعديل</button>
+            <button type="button" class="btn btn-danger btn-sm" data-del-idx="${idx}">حذف</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function loadProducts() {
+      showStatus("جاري تحميل قائمة المنتجات الحالية...", "info");
+      try {
+        const res = await fetch("/products.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        data = await res.json();
+        renderFilters();
+        renderTable();
+        showStatus("تم تحميل " + data.products.length + " منتج بنجاح.", "ok");
+      } catch (err) {
+        showStatus("تعذر تحميل products.json: " + err.message, "err");
+      }
+    }
+
+    function openModal(idx = -1) {
+      const modal = $("#productModal");
+      $("#editIndex").value = String(idx);
+      if (idx >= 0) {
+        const p = data.products[idx];
+        $("#modalTitle").textContent = "تعديل المنتج";
+        $("#fId").value = p.id;
+        $("#fName").value = p.name;
+        $("#fCategory").value = p.category;
+        $("#fPrice").value = p.price === null || p.price === undefined ? "" : p.price;
+        $("#fImage").value = p.image || "";
+      } else {
+        $("#modalTitle").textContent = "إضافة منتج جديد";
+        $("#fId").value = "p" + Date.now().toString().slice(-4);
+        $("#fName").value = "";
+        $("#fCategory").value = data.categories[1] || "";
+        $("#fPrice").value = "";
+        $("#fImage").value = "";
+      }
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+      const modal = $("#productModal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    function downloadJson() {
+      const blob = new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "products.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showStatus("تم تحميل ملف products.json.", "ok");
+    }
+
+    function toBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin);
+    }
+
+    async function publishToGitHub() {
+      const token = (localStorage.getItem(TOKEN_KEY) || $("#tokenInput").value).trim();
+      if (!token) {
+        showStatus("من فضلك أدخل GitHub Token أولاً في خانة الربط بالأعلى، أو استخدم زر تحميل JSON.", "err");
+        $("#tokenInput").focus();
+        return;
+      }
+      const btn = $("#publishBtn");
+      btn.disabled = true;
+      showStatus("جاري الحفظ والنشر على GitHub...", "info");
+      try {
+        const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}`;
+        const headers = {
+          "Authorization": "Bearer " + token,
+          "Accept": "application/vnd.github+json",
+          "Content-Type": "application/json"
+        };
+        const getRes = await fetch(apiUrl, { headers, cache: "no-store" });
+        if (!getRes.ok) {
+          const e = await getRes.json().catch(() => ({}));
+          throw new Error(e.message || ("HTTP " + getRes.status));
+        }
+        const current = await getRes.json();
+        const content = toBase64Utf8(JSON.stringify(data, null, 2) + "\n");
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify({
+            message: "Update products and prices via admin panel",
+            content,
+            sha: current.sha
+          })
+        });
+        if (!putRes.ok) {
+          const e = await putRes.json().catch(() => ({}));
+          throw new Error(e.message || ("HTTP " + putRes.status));
+        }
+        setDirty(false);
+        showStatus("تم الحفظ والنشر بنجاح! سيتحدث الموقع تلقائياً خلال ثوانٍ.", "ok");
+      } catch (err) {
+        showStatus("فشل النشر: " + err.message, "err");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // Events
+    $("#searchInput").addEventListener("input", renderTable);
+    $("#categoryFilter").addEventListener("change", renderTable);
+    $("#addProductBtn").addEventListener("click", () => openModal(-1));
+    $("#cancelModalBtn").addEventListener("click", closeModal);
+    $("#productModal").addEventListener("click", e => { if (e.target === $("#productModal")) closeModal(); });
+    $("#downloadBtn").addEventListener("click", downloadJson);
+    $("#publishBtn").addEventListener("click", publishToGitHub);
+    $("#publishBannerBtn").addEventListener("click", publishToGitHub);
+
+    $("#saveTokenBtn").addEventListener("click", () => {
+      const val = $("#tokenInput").value.trim();
+      if (!val) return;
+      localStorage.setItem(TOKEN_KEY, val);
+      showStatus("تم حفظ الـ GitHub Token في متصفحك.", "ok");
+    });
+
+    $("#clearTokenBtn").addEventListener("click", () => {
+      localStorage.removeItem(TOKEN_KEY);
+      $("#tokenInput").value = "";
+      showStatus("تم مسح الـ Token من المتصفح.", "info");
+    });
+
+    $("#productsBody").addEventListener("change", e => {
+      const input = e.target.closest("[data-price-idx]");
+      if (!input) return;
+      const idx = Number(input.dataset.priceIdx);
+      const raw = input.value.trim();
+      data.products[idx].price = raw === "" ? null : Number(raw);
+      setDirty(true);
+    });
+
+    $("#productsBody").addEventListener("click", e => {
+      const editBtn = e.target.closest("[data-edit-idx]");
+      if (editBtn) {
+        openModal(Number(editBtn.dataset.editIdx));
+        return;
+      }
+      const delBtn = e.target.closest("[data-del-idx]");
+      if (delBtn) {
+        const idx = Number(delBtn.dataset.delIdx);
+        const p = data.products[idx];
+        if (confirm(`هل أنت متأكد من حذف "${p.name}"؟`)) {
+          data.products.splice(idx, 1);
+          setDirty(true);
+          renderTable();
+        }
+      }
+    });
+
+    $("#productForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const idx = Number($("#editIndex").value);
+      const rawPrice = $("#fPrice").value.trim();
+      const item = {
+        id: $("#fId").value.trim(),
+        name: $("#fName").value.trim(),
+        category: $("#fCategory").value,
+        price: rawPrice === "" ? null : Number(rawPrice),
+        image: $("#fImage").value.trim()
+      };
+      if (idx >= 0) data.products[idx] = item;
+      else data.products.push(item);
+      setDirty(true);
+      closeModal();
+      renderTable();
+    });
+
+    // Init
+    const savedToken = localStorage.getItem(TOKEN_KEY);
+    if (savedToken) $("#tokenInput").value = savedToken;
+    loadProducts();
+  </script>
+</body>
+</html>
